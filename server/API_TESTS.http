@@ -1,0 +1,85 @@
+# DRM API - REST Client Test File
+# Use with VS Code REST Client Extension
+# https://marketplace.visualstudio.com/items?itemName=humao.rest-client
+
+@baseUrl = http://localhost:3001
+@token = 
+
+### Health Check
+GET {{baseUrl}}/api/health
+
+### Server Info
+GET {{baseUrl}}/api/info
+
+### Register New User
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "securepassword123",
+  "full_name": "Test User"
+}
+
+### Login User
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "securepassword123"
+}
+
+### Get All Users (requires token)
+GET {{baseUrl}}/api/entities/user
+Authorization: Bearer {{token}}
+
+### Create Location
+POST {{baseUrl}}/api/entities/location
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "New York",
+  "company": "Acme Corp"
+}
+
+### Get All Locations
+GET {{baseUrl}}/api/entities/location
+Authorization: Bearer {{token}}
+
+### Create KPI
+POST {{baseUrl}}/api/entities/kpi
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Revenue",
+  "weightage": 0.4,
+  "company": "Acme Corp",
+  "department": "Sales"
+}
+
+### Get All KPIs
+GET {{baseUrl}}/api/entities/kpi
+Authorization: Bearer {{token}}
+
+### Create Monthly Data Entry
+POST {{baseUrl}}/api/entities/monthlydata
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "kpi_id": "kpi-uuid-here",
+  "company": "Acme Corp",
+  "department": "Sales",
+  "location": "New York",
+  "month": 5,
+  "year": 2026,
+  "target": 100000,
+  "achieved": 95000
+}
+
+### Get All Monthly Data
+GET {{baseUrl}}/api/entities/monthlydata
+Authorization: Bearer {{token}}
